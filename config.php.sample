@@ -1,0 +1,5 @@
+<?php
+$packages_db_config['database']='yaps';
+$packages_db_config['user']='yaps';
+$packages_db_config['password']='password';
+$packages_db_config['server']='127.0.0.1';
