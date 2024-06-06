@@ -24,7 +24,9 @@ return $ct.";";
 }
 
 $tables=array(
-'deadline_dates'
+'tracker_products',
+'tracker_questions',
+'tracker_answers'
 );
 
 $ct=array();
