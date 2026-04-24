@@ -1,55 +1,59 @@
 <?php
 
-class Tracker extends \Yaps\YapsModule {
-function __construct($db){
-$this->db=$db;
-$this->products=new \Tracker\Products($db);
-$this->questions=new \Tracker\Questions($db);
-$this->answers=new \Tracker\Answers($db);
+class Tracker extends \Yaps\YapsModule
+{
+    public function __construct($db)
+    {
+        $this->db = $db;
+        $this->products = new \Tracker\Products($db);
+        $this->questions = new \Tracker\Questions($db);
+        $this->answers = new \Tracker\Answers($db);
 
-}
-
-
-function backupxml(){
-//return 'xxx';
-/*
-$dom = new DOMDocument('1.0', 'utf-8');
-$dom->formatOutput=true;
-$root = $dom->createElement('module');
+    }
 
 
-$dates = $dom->createElement('dates');
-
-foreach($this->dates->items() as $v){
-$date=$dom->createElement('dates');
-
-$date->appendChild($dom->createElement('id',$v->id));
-$date->appendChild($dom->createElement('date',$v->date));
-$date->appendChild($dom->createElement('name',base64_encode($v->name)));
-$date->appendChild($dom->createElement('description',base64_encode($v->description)));
+    public function backupxml()
+    {
+        //return 'xxx';
+        /*
+        $dom = new DOMDocument('1.0', 'utf-8');
+        $dom->formatOutput=true;
+        $root = $dom->createElement('module');
 
 
-$dates->appendChild($date);
+        $dates = $dom->createElement('dates');
 
-}
+        foreach($this->dates->items() as $v){
+        $date=$dom->createElement('dates');
 
-$root->appendChild($dates);
-
-
-
-$dom->appendChild($root);
-
-return $dom->saveXML();
-*/
-
-}
+        $date->appendChild($dom->createElement('id',$v->id));
+        $date->appendChild($dom->createElement('date',$v->date));
+        $date->appendChild($dom->createElement('name',base64_encode($v->name)));
+        $date->appendChild($dom->createElement('description',base64_encode($v->description)));
 
 
-function backup($path){
-$result=$this->backupxml();
+        $dates->appendChild($date);
 
-file_put_contents($path.'/tracker.xml',$result);
-}
+        }
+
+        $root->appendChild($dates);
+
+
+
+        $dom->appendChild($root);
+
+        return $dom->saveXML();
+        */
+
+    }
+
+
+    public function backup($path)
+    {
+        $result = $this->backupxml();
+
+        file_put_contents($path . '/tracker.xml', $result);
+    }
 
 
 }

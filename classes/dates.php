@@ -1,118 +1,131 @@
 <?php
+
 namespace Deadline;
-class Date{
-var $id;
-var $user;
-var $date;
-var $name;
-var $description;
+
+class Date
+{
+    public $id;
+    public $user;
+    public $date;
+    public $name;
+    public $description;
 }
 
-class DeadlineDates {
-function __construct($db){
-$this->db=$db;
+class DeadlineDates
+{
+    public function __construct($db)
+    {
+        $this->db = $db;
 
-$this->items_sql="select id, owner, date, name, description from deadline_dates";
-$this->datecount_sql="select date, count(id) count from deadline_dates";
-
-
-}
-
-function add($obj){
-$sql[]="insert into deadline_dates (owner, date,name,description) values ($obj->owner,\"$obj->date\",\"$obj->name\",\"$obj->description\")";
-$sql[]="select @@identity";
-//echo $sql;
-
-$this->db->execute($sql);
-
-foreach($this->db->dataset as $v){
-return $v['@@identity'];
-}
+        $this->items_sql = "select id, owner, date, name, description from deadline_dates";
+        $this->datecount_sql = "select date, count(id) count from deadline_dates";
 
 
-}
+    }
+
+    public function add($obj)
+    {
+        $sql[] = "insert into deadline_dates (owner, date,name,description) values ($obj->owner,\"$obj->date\",\"$obj->name\",\"$obj->description\")";
+        $sql[] = "select @@identity";
+        //echo $sql;
+
+        $this->db->execute($sql);
+
+        foreach ($this->db->dataset as $v) {
+            return $v['@@identity'];
+        }
 
 
-
-function delete($ids){
-
-$ids_=join($ids,",");
-$sql[]="delete from deadline_dates where id in ($ids_)";
-$sql[]="select from deadline_dates where id in ($ids_)";
-
-$this->db->execute($sql);
-//echo $sql;
-//exit;
-return (count($this->db->dataset)==0);
-
-}
+    }
 
 
 
+    public function delete($ids)
+    {
 
+        $ids_ = join($ids, ",");
+        $sql[] = "delete from deadline_dates where id in ($ids_)";
+        $sql[] = "select from deadline_dates where id in ($ids_)";
 
-function mapper($dataset){
-$x=array();
-foreach($dataset as $v){
-$obj=new DeadlineDate;
-$obj->id=$v['id'];
-$obj->owner=$v['owner'];
-$obj->date=$v['date'];
-$obj->name=$v['name'];
-$obj->description=$v['description'];
+        $this->db->execute($sql);
+        //echo $sql;
+        //exit;
+        return (count($this->db->dataset) == 0);
 
-$x[]=$obj;
-}
-
-return $x;
-
-}
-
-
-function items(){
-$sql=$this->items_sql;
-//$sql.=" where r.`release`=\"$release\"";
-//$sql.=" order by p.id";
-$this->db->execute($sql);
-return $this->mapper($this->db->dataset);
-}
-
-function actualitems(){
-$sql=$this->items_sql." where date>=current_date() order by date";
-//$sql.=" where r.`release`=\"$release\"";
-//$sql.=" order by p.id";
-$this->db->execute($sql);
-return $this->mapper($this->db->dataset);
-}
+    }
 
 
 
-function item($id){
-$sql=$this->items_sql." where id=$id";
-$this->db->execute($sql);
-return $this->mapper($this->db->dataset);
-}
-
-function dates(){
-$sql=$this->datecount_sql." group by date";
-//$sql.=" where r.`release`=\"$release\"";
-//$sql.=" order by p.id";
-$this->db->execute($sql);
-return $this->db->dataset;
-}
 
 
-function save($obj){
-$sql="update deadline_dates set date=\"$obj->date\", name=\"$obj->name\", description=\"$obj->description\" where id=$obj->id";
-echo $sql;
+    public function mapper($dataset)
+    {
+        $x = [];
+        foreach ($dataset as $v) {
+            $obj = new DeadlineDate();
+            $obj->id = $v['id'];
+            $obj->owner = $v['owner'];
+            $obj->date = $v['date'];
+            $obj->name = $v['name'];
+            $obj->description = $v['description'];
 
-$this->db->execute($sql);
+            $x[] = $obj;
+        }
 
-//exit;
+        return $x;
 
-return true;
+    }
 
-}
+
+    public function items()
+    {
+        $sql = $this->items_sql;
+        //$sql.=" where r.`release`=\"$release\"";
+        //$sql.=" order by p.id";
+        $this->db->execute($sql);
+        return $this->mapper($this->db->dataset);
+    }
+
+    public function actualitems()
+    {
+        $sql = $this->items_sql . " where date>=current_date() order by date";
+        //$sql.=" where r.`release`=\"$release\"";
+        //$sql.=" order by p.id";
+        $this->db->execute($sql);
+        return $this->mapper($this->db->dataset);
+    }
+
+
+
+    public function item($id)
+    {
+        $sql = $this->items_sql . " where id=$id";
+        $this->db->execute($sql);
+        return $this->mapper($this->db->dataset);
+    }
+
+    public function dates()
+    {
+        $sql = $this->datecount_sql . " group by date";
+        //$sql.=" where r.`release`=\"$release\"";
+        //$sql.=" order by p.id";
+        $this->db->execute($sql);
+        return $this->db->dataset;
+    }
+
+
+    public function save($obj)
+    {
+        $sql = "update deadline_dates set date=\"$obj->date\", name=\"$obj->name\", description=\"$obj->description\" where id=$obj->id";
+        echo $sql;
+
+        $this->db->execute($sql);
+
+        //exit;
+
+        return true;
+
+    }
 
 
 

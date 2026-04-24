@@ -1,17 +1,19 @@
 <?php
+
 namespace Yaps\Controllers\trackerNamespace;
-class debugController extends \Yaps\YapsController{
-	function defaultAct(){
 
-}
+class debugController extends \Yaps\YapsController
+{
+    public function defaultAct() {}
 
-function backupxmlRawAct(){
+    public function backupxmlRawAct()
+    {
 
-//echo 'xxx';
-echo ($this->yaps->Deadline->backupxml());
-//exit;
+        //echo 'xxx';
+        echo($this->yaps->Deadline->backupxml());
+        //exit;
 
-	}
+    }
 
 
 }
