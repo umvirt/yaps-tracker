@@ -1,7 +1,19 @@
 <?php
 
+/**
+ * @package Tracker
+ */
+/**
+ * Tracker module class
+ */
 class Tracker extends \Yaps\YapsModule
 {
+    /**
+     * Constructor
+     *
+     * @param DatabaseConnection $db database connection
+     * @return void
+     */
     public function __construct($db)
     {
         $this->db = $db;
@@ -10,8 +22,10 @@ class Tracker extends \Yaps\YapsModule
         $this->answers = new \Tracker\Answers($db);
 
     }
-
-
+    /**
+     * Backup database in XML
+     * @return void
+     */
     public function backupxml()
     {
         //return 'xxx';
@@ -46,14 +60,15 @@ class Tracker extends \Yaps\YapsModule
         */
 
     }
-
-
+    /**
+     * Backup module data to path
+     *
+     * @param string $path path to backup files
+     */
     public function backup($path)
     {
         $result = $this->backupxml();
 
         file_put_contents($path . '/tracker.xml', $result);
     }
-
-
 }
