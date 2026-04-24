@@ -3,7 +3,9 @@
 /**
  * @package Tracker
  */
+
 namespace Yaps\Controllers\trackerNamespace;
+
 /**
  * debug controller
  */

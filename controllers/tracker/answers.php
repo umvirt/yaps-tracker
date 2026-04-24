@@ -3,7 +3,9 @@
 /**
  * @package Tracker
  */
+
 namespace Yaps\Controllers\trackerNamespace;
+
 /**
  * Answers controller
  */
@@ -44,7 +46,7 @@ class answersController extends \Yaps\YapsController
         $f->AddHiddenField('ns', 'tracker');
         $f->AddHiddenField('controller', 'answers');
         $f->AddHiddenField('action', 'add');
-         // add form action
+        // add form action
         $f->action = $this->yaps->config['site_path'];
         // set label for submit button
         $f->submitlabel = "Add answer";

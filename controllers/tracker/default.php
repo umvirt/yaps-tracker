@@ -3,7 +3,9 @@
 /**
  * @package Tracker
  */
+
 namespace Yaps\Controllers\trackerNamespace;
+
 /**
  * default controller
  */
@@ -63,7 +65,7 @@ class defaultController extends \Yaps\YapsController
         if (count($items)) {
             //print tree buffer
             echo "<ul>$s</ul>";
-        // in other case
+            // in other case
         } else {
             // print message
             echo "<p>Products not found</p>";
@@ -136,7 +138,7 @@ class defaultController extends \Yaps\YapsController
                 // init path buffer
                 $spath = [];
                 // add root level
-                $spath[]='<a href='.$this->yaps->config['site_path'].'/tracker/>Products</a>';
+                $spath[] = '<a href=' . $this->yaps->config['site_path'] . '/tracker/>Products</a>';
                 // process each level
                 foreach ($path as $v) {
                     // add level to buffer
@@ -184,7 +186,7 @@ class defaultController extends \Yaps\YapsController
             // init form
             $f = new \Yaps\Tools\Formgen\FormgenForm();
 
-             // add fields
+            // add fields
             $f->AddField('Text', 'text', '', 'textarea', 'Answer text');
             // add hidden fields
             $f->AddHiddenField('ns', 'tracker');

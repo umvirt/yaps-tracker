@@ -3,7 +3,9 @@
 /**
  * @package Tracker
  */
+
 namespace Yaps\Controllers\trackerNamespace;
+
 /**
  * Products controller
  */
@@ -45,11 +47,11 @@ class productsController extends \Yaps\YapsController
                 //print title
                 echo "<h2>Product info</h2>";
 
-                echo "id: ".$obj->id."<br>";
-                echo "name: ".$obj->name."<br>";
-                echo "description: ".$obj->description."<br>";
+                echo "id: " . $obj->id . "<br>";
+                echo "name: " . $obj->name . "<br>";
+                echo "description: " . $obj->description . "<br>";
 
-                echo "[ <a href=".$this->yaps->config['site_path']."/tracker/products/edit/$obj->id> Edit product </a> ]";
+                echo "[ <a href=" . $this->yaps->config['site_path'] . "/tracker/products/edit/$obj->id> Edit product </a> ]";
             }
         }
 
@@ -82,7 +84,7 @@ class productsController extends \Yaps\YapsController
             echo "<input type=hidden name=action value=delete>\n";
             echo "</form>";
 
-        // in other case
+            // in other case
         } else {
             // print message
             echo "Products not found";

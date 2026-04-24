@@ -3,6 +3,7 @@
 /**
  * @package Tracker
  */
+
 namespace Tracker;
 
 /**
@@ -61,7 +62,7 @@ class Products
         $sql = $this->items_sql . " where id=" . $id;
         // execute sql
         $this->db->execute($sql);
-         // process a dataset
+        // process a dataset
         $x = $this->db->dataset;
         if (count($x)) {
             foreach ($x as $k => $v) {
@@ -159,7 +160,7 @@ class Products
         $x = [];
         // process dataset
         foreach ($dataset as $v) {
-             // create object
+            // create object
             $obj = new \Tracker\Product();
             $obj->id = $v['id'];
             $obj->owner = $v['owner'];
@@ -220,6 +221,6 @@ class Products
         // execute sql
         $this->db->execute($sql);
         // return result
-        return (count($this->db->dataset)>0);
+        return (count($this->db->dataset) > 0);
     }
 }

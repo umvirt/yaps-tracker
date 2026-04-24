@@ -3,6 +3,7 @@
 /**
  * @package Tracker
  */
+
 namespace Tracker;
 
 /**
@@ -181,6 +182,6 @@ class Answers
         // execute sql
         $this->db->execute($sql);
         // return result
-        return (count($this->db->dataset)>0);
+        return (count($this->db->dataset) > 0);
     }
 }

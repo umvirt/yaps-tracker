@@ -3,6 +3,7 @@
 /**
  * @package Tracker
  */
+
 namespace Tracker;
 
 /**
@@ -165,7 +166,7 @@ class Questions
         $sql = $this->items_sql . " where id=$id";
         // execute sql
         $this->db->execute($sql);
-         // return list
+        // return list
         return $this->mapper($this->db->dataset);
     }
     /**
@@ -182,6 +183,6 @@ class Questions
         // execute sql
         $this->db->execute($sql);
         // return result
-        return (count($this->db->dataset)>0);
+        return (count($this->db->dataset) > 0);
     }
 }
