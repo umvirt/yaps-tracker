@@ -1,5 +1,6 @@
 <?php
-class defaultController extends Controller{
+namespace Yaps\Controllers\trackerNamespace;
+class defaultController extends \Yaps\YapsController{
 	function defaultAct(){
 
 $id=@$_REQUEST['id'];
@@ -122,7 +123,7 @@ echo "<ul>$s</ul>";
 echo "<h2>Add question</h2>";
 
 
-$f=new Formgen_Form();
+$f=new \Yaps\Tools\Formgen\FormgenForm();
 
 
 $f->AddField('Title','title','','','Question title');
@@ -199,7 +200,7 @@ echo "<h2>Add answer</h2>";
 
 
 
-$f=new Formgen_Form();
+$f=new \Yaps\Tools\Formgen\FormgenForm();
 
 
 $f->AddField('Text','text','','textarea','Answer text');

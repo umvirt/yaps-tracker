@@ -1,5 +1,6 @@
 <?php
-class debugController extends Controller{
+namespace Yaps\Controllers\trackerNamespace;
+class debugController extends \Yaps\YapsController{
 	function defaultAct(){
 
 }

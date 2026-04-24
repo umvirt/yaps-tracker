@@ -1,5 +1,6 @@
 <?php
-class DeadlineDate{
+namespace Deadline;
+class Date{
 var $id;
 var $user;
 var $date;

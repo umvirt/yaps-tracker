@@ -1,5 +1,6 @@
 <?php
-class TrackerProduct{
+namespace Tracker;
+class Product{
 var $id;
 var $name;
 var $parent;
@@ -7,7 +8,7 @@ var $owner;
 var $description;
 }
 
-class TrackerProducts {
+class Products {
 function __construct($db){
 $this->db=$db;
 
@@ -107,7 +108,7 @@ return (count($this->db->dataset)==0);
 function mapper($dataset){
 $x=array();
 foreach($dataset as $v){
-$obj=new DeadlineDate;
+$obj=new \Tracker\Product;
 $obj->id=$v['id'];
 $obj->owner=$v['owner'];
 $obj->parent=$v['parent'];

@@ -1,5 +1,6 @@
 <?php
-class answersController extends Controller{
+namespace Yaps\Controllers\trackerNamespace;
+class answersController extends \Yaps\YapsController{
 	function defaultAct(){
 
 
@@ -29,7 +30,7 @@ echo "</form>";
 
 function addfrmAct(){
 
-$f=new Formgen_Form();
+$f=new \YAPS\Tools\Formgen\FormgenForm();
 
 
 $f->AddField('Text','text','','textarea','Answer text');
@@ -74,7 +75,7 @@ $objs=$this->yaps->Tracker->answers->item(@$_REQUEST['id']);
 //exit;
 foreach($objs as $obj){
 
-$f=new Formgen_Form();
+$f=new \YAPS\Tools\Formgen\FormgenForm();
 
 
 $f->AddField('Text','text',$obj->text,'textarea','Answer text');

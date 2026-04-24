@@ -1,5 +1,6 @@
 <?php
-class productsController extends Controller{
+namespace Yaps\Controllers\trackerNamespace;
+class productsController extends \Yaps\YapsController{
 	function defaultAct(){
 
 $id=@$_REQUEST['id'];
@@ -35,7 +36,7 @@ foreach($path as $v){
 echo "<h2>Edit product</h2>";
 
 
-$f=new Formgen_Form();
+$f=new \Yaps\Tools\Formgen\FormgenForm();
 
 
 //$f->AddField('Date','date',$obj->date,'','Deadline date');
@@ -102,7 +103,7 @@ echo "Products not found";
 echo "<h2>Add product</h2>";
 
 
-$f=new Formgen_Form();
+$f=new \Yaps\Tools\Formgen\FormgenForm();
 
 
 $f->AddField('Name','name','','','Product name');
@@ -131,7 +132,7 @@ echo $f->render();
 
 function addfrmAct(){
 
-$f=new Formgen_Form();
+$f=new \Yaps\Tools\Formgen\FormgenForm();
 
 
 $f->AddField('Date','date','','','Deadline date');
@@ -178,7 +179,7 @@ $objs=$this->yaps->Deadline->dates->item(@$_REQUEST['id']);
 //exit;
 foreach($objs as $obj){
 
-$f=new Formgen_Form();
+$f=new \Yaps\Tools\Formgen\FormgenForm();
 
 
 $f->AddField('Date','date',$obj->date,'','Deadline date');

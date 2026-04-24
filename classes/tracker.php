@@ -1,11 +1,11 @@
 <?php
 
-class Tracker extends YapsModule {
+class Tracker extends \Yaps\YapsModule {
 function __construct($db){
 $this->db=$db;
-$this->products=new TrackerProducts($db);
-$this->questions=new TrackerQuestions($db);
-$this->answers=new TrackerAnswers($db);
+$this->products=new \Tracker\Products($db);
+$this->questions=new \Tracker\Questions($db);
+$this->answers=new \Tracker\Answers($db);
 
 }
 

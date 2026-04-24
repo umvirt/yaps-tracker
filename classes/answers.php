@@ -1,5 +1,6 @@
 <?php
-class TrackerAnswer{
+namespace Tracker;
+class Answer{
 var $id;
 var $question;
 var $parent;
@@ -7,7 +8,7 @@ var $text;
 var $user;
 }
 
-class TrackerAnswers {
+class Answers {
 function __construct($db){
 $this->db=$db;
 
@@ -59,7 +60,7 @@ return (count($this->db->dataset)==0);
 function mapper($dataset){
 $x=array();
 foreach($dataset as $v){
-$obj=new TrackerAnswer;
+$obj=new Answer;
 $obj->id=$v['id'];
 $obj->uid=$v['uid'];
 $obj->parent=@$v['parent'];
